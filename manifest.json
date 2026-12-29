@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "WallFlow - Wallpaper Studio",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwjKDZ3urrmuVxKzCeTuSy3eKL+dST+6kDKtHJpJW1dGPUvRNIq0PyiS1DUtHeEY0tlsp+iYHnUPljoHH9lUEUY7oHB9gVooITYPA4zxPlA4Mcme+bbJiyzQ+vvFwPWt+m+pdY+mCpFSRQ2ZBmsJKHd+xuPsLqn0USbT2dQ4xXzM8gLk9E6lmMO6VIZlciMFHGZv8d50yowGisKGbQzqkByAWffyRL1AAEyf+WAmfE87nDHawOy+xiPsZgUY4I6QpN/hnXioG+AmA7h1gktK4NYXlJ5/Uq89RArPFJdZCzB5DZi621uRgRPVM/79zKyps5MUjOgO+b4Kkvdf80tXWoQIDAQAB",
+  "version": "0.2.0",
+  "description": "Create high quality single and dual-screen wallpapers from web media.",
+  "permissions": ["contextMenus", "storage", "downloads", "tabs", "nativeMessaging"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "WallFlow", "default_popup": "popup.html" },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["content.js"],
+    "css": ["content.css"],
+    "run_at": "document_idle"
+  }],
+  "web_accessible_resources": [{
+    "resources": ["editor.html", "editor.css"],
+    "matches": ["<all_urls>"]
+  }]
+}
